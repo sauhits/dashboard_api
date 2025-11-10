@@ -1,7 +1,9 @@
 import os
 from fastapi import APIRouter
 
-router = APIRouter()
+router = APIRouter(
+    tags=["Bank"],
+)
 
 
 @router.get("/bank/amount")

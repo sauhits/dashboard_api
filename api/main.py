@@ -1,13 +1,12 @@
 from fastapi import FastAPI
-from util import util
-from backend.api.routers import weather, bank, line
+from routers import weather, bank, line, check
 
-app = FastAPI()
-app.include_router(weather.router, tags=["Weather"])
-app.include_router(bank.router, tags=["Bank"])
-app.include_router(line.router, tags=["Line"])
-
-
-@app.get("/")
-def read_root():
-    return {"status": "ok"}
+app = FastAPI(
+    title="生活情報管理API",
+    description="FastAPI,Docker,supabaseを用いた情報管理APIサーバ",
+    version="0.1",
+)
+app.include_router(check.router)
+app.include_router(weather.router)
+app.include_router(bank.router)
+app.include_router(line.router)
